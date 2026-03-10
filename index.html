@@ -1,0 +1,1657 @@
+<!DOCTYPE html>
+<html lang="tr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>tabii — Sana Özel İçerikler</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --green: #1bf15a;
+            --green-dim: #0fd44e;
+            --bg: #0a0a0a;
+            --surface: #161616;
+            --surface2: #1e1e1e;
+            --surface3: #272727;
+            --border: #2e2e2e;
+            --text: #ffffff;
+            --text-secondary: #9b9b9b;
+            --text-muted: #5c5c5c;
+            --radius: 8px;
+            --radius-lg: 12px;
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html,
+        body {
+            height: 100%;
+            background: var(--bg);
+            color: var(--text);
+            font-family: 'Inter', sans-serif;
+        }
+
+        /* ---- HEADER ---- */
+        .header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 100;
+            display: flex;
+            align-items: center;
+            padding: 0 40px;
+            height: 56px;
+            background: linear-gradient(to bottom, rgba(0, 0, 0, .9) 0%, transparent 100%);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            text-decoration: none;
+        }
+
+
+
+        .logo-text {
+            font-size: 22px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -.5px;
+        }
+
+        /* ---- BACKGROUND BLUR ---- */
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            background: radial-gradient(ellipse at 30% 50%, rgba(27, 241, 90, .04) 0%, transparent 60%),
+                radial-gradient(ellipse at 80% 20%, rgba(27, 241, 90, .03) 0%, transparent 50%), var(--bg);
+        }
+
+        .bg-grid {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            opacity: .03;
+            background-image: linear-gradient(var(--border) 1px, transparent 1px),
+                linear-gradient(90deg, var(--border) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        /* ---- MAIN WRAPPER ---- */
+        .app {
+            position: relative;
+            z-index: 1;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding-top: 56px;
+        }
+
+        /* ---- WIZARD CONTAINER ---- */
+        .wizard {
+            width: 100%;
+            max-width: 1520px;
+            padding: 40px 60px 100px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* ---- SCREENS ---- */
+        .screen {
+            width: 100%;
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            animation: fadeUp .35s ease;
+        }
+
+        .screen.active {
+            display: flex;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(18px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .welcome-icon {
+            width: 88px;
+            height: 88px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #1bf15a22 0%, #1bf15a08 100%);
+            border: 1px solid #1bf15a33;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 36px;
+        }
+
+        .welcome-icon svg {
+            width: 40px;
+            height: 40px;
+        }
+
+        .welcome-title {
+            font-size: 48px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 16px;
+            line-height: 1.15;
+        }
+
+        .welcome-sub {
+            font-size: 17px;
+            color: var(--text-secondary);
+            text-align: center;
+            max-width: 560px;
+            line-height: 1.7;
+            margin-bottom: 56px;
+        }
+
+        .welcome-steps {
+            display: flex;
+            gap: 16px;
+            margin-bottom: 56px;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .welcome-step {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px 28px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            min-width: 180px;
+        }
+
+        .ws-num {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: #1bf15a18;
+            border: 1px solid #1bf15a44;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--green);
+            flex-shrink: 0;
+        }
+
+        .ws-label {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .btn-primary {
+            background: var(--green);
+            color: #000;
+            font-weight: 700;
+            font-size: 17px;
+            border: none;
+            border-radius: var(--radius);
+            padding: 18px 56px;
+            cursor: pointer;
+            transition: all .2s;
+            letter-spacing: .01em;
+        }
+
+        .btn-primary:hover {
+            background: var(--green-dim);
+            transform: translateY(-1px);
+            box-shadow: 0 8px 24px rgba(27, 241, 90, .25);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .btn-skip-welcome {
+            margin-top: 20px;
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            cursor: pointer;
+            transition: color .2s;
+        }
+
+        .btn-skip-welcome:hover {
+            color: var(--text-secondary);
+        }
+
+        /* ---- PROGRESS BAR ---- */
+        .progress-wrap {
+            width: 100%;
+            max-width: 640px;
+            margin-bottom: 48px;
+        }
+
+        .progress-steps {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            margin-bottom: 10px;
+        }
+
+        .progress-step-dot {
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+            color: var(--text-muted);
+            transition: all .3s;
+            flex-shrink: 0;
+            background: var(--surface);
+        }
+
+        .progress-step-dot.done {
+            background: var(--green);
+            border-color: var(--green);
+            color: #000;
+        }
+
+        .progress-step-dot.active {
+            border-color: var(--green);
+            color: var(--green);
+            box-shadow: 0 0 0 4px rgba(27, 241, 90, .15);
+        }
+
+        .progress-line {
+            flex: 1;
+            height: 2px;
+            background: var(--border);
+            min-width: 60px;
+            max-width: 140px;
+            transition: background .3s;
+        }
+
+        .progress-line.done {
+            background: var(--green);
+        }
+
+        .progress-label {
+            text-align: center;
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 4px;
+        }
+
+        .progress-label span {
+            color: var(--text-secondary);
+        }
+
+        /* ---- STEP HEADER ---- */
+        .step-header {
+            text-align: center;
+            margin-bottom: 48px;
+            width: 100%;
+        }
+
+        .step-tag {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--green);
+            text-transform: uppercase;
+            letter-spacing: .12em;
+            margin-bottom: 14px;
+        }
+
+        .step-title {
+            font-size: 38px;
+            font-weight: 800;
+            margin-bottom: 10px;
+            line-height: 1.15;
+        }
+
+        .step-sub {
+            font-size: 16px;
+            color: var(--text-secondary);
+        }
+
+        .step-hint {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        /* ---- CARD GRID ---- */
+        .card-grid {
+            display: grid;
+            gap: 16px;
+            width: 100%;
+            margin-bottom: 48px;
+        }
+
+        .card-grid-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
+
+        .card-grid-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+
+        .card-grid-4 {
+            grid-template-columns: repeat(4, 1fr);
+        }
+
+        .card-grid-5 {
+            grid-template-columns: repeat(5, 1fr);
+        }
+
+        .card-grid-6 {
+            grid-template-columns: repeat(6, 1fr);
+        }
+
+        .card-grid-7 {
+            grid-template-columns: repeat(7, 1fr);
+        }
+
+        .card-grid-8 {
+            grid-template-columns: repeat(8, 1fr);
+        }
+
+        @media (max-width: 1200px) {
+
+            .card-grid-6,
+            .card-grid-7,
+            .card-grid-8 {
+                grid-template-columns: repeat(4, 1fr);
+            }
+        }
+
+        @media (max-width: 900px) {
+
+            .card-grid-4,
+            .card-grid-5,
+            .card-grid-6,
+            .card-grid-7,
+            .card-grid-8 {
+                grid-template-columns: repeat(3, 1fr);
+            }
+        }
+
+        /* ---- OPTION CARD (icon-based) ---- */
+        .option-card {
+            background: var(--surface);
+            border: 2px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 36px 20px 28px;
+            cursor: pointer;
+            transition: all .2s;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 16px;
+            text-align: center;
+            user-select: none;
+            min-height: 160px;
+        }
+
+        .option-card:hover {
+            border-color: #404040;
+            background: var(--surface2);
+            transform: translateY(-2px);
+        }
+
+        .option-card.selected {
+            border-color: var(--green);
+            background: rgba(27, 241, 90, .07);
+        }
+
+        .option-card.selected .oc-icon {
+            filter: none;
+        }
+
+        .option-card.selected .oc-label {
+            color: #fff;
+        }
+
+        .oc-icon {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+            color: var(--text-secondary);
+            transition: all .2s;
+        }
+
+        .oc-icon svg {
+            width: 100%;
+            height: 100%;
+            display: block;
+        }
+
+        .option-card:hover .oc-icon {
+            transform: scale(1.1);
+            color: #fff;
+        }
+
+        .oc-label {
+            font-size: 15px;
+            font-weight: 600;
+            color: var(--text-secondary);
+            transition: color .2s;
+        }
+
+        .option-card.selected .oc-label {
+            color: #fff;
+        }
+
+        .oc-check {
+            width: 22px;
+            height: 22px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all .2s;
+        }
+
+        .option-card.selected .oc-check {
+            background: var(--green);
+            border-color: var(--green);
+        }
+
+        .oc-check::after {
+            content: '';
+            width: 6px;
+            height: 10px;
+            border: 2px solid #000;
+            border-top: none;
+            border-left: none;
+            transform: rotate(45deg) translateY(-1px);
+            display: none;
+        }
+
+        .option-card.selected .oc-check::after {
+            display: block;
+        }
+
+        /* ---- POSTER CARD ---- */
+        .poster-card {
+            border: 2px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all .25s;
+            position: relative;
+            aspect-ratio: 2/3;
+            user-select: none;
+        }
+
+        .poster-card img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform .4s;
+        }
+
+        .poster-card:hover img {
+            transform: scale(1.05);
+        }
+
+        .poster-card:hover {
+            border-color: #555;
+            box-shadow: 0 12px 40px rgba(0, 0, 0, .6);
+            transform: translateY(-4px);
+        }
+
+        .poster-card.selected {
+            border-color: var(--green);
+            box-shadow: 0 0 0 2px var(--green), 0 12px 40px rgba(27, 241, 90, .2);
+            transform: translateY(-4px);
+        }
+
+        .poster-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, .9) 0%, rgba(0, 0, 0, .1) 50%, transparent 100%);
+            opacity: 0;
+            transition: opacity .25s;
+        }
+
+        .poster-card:hover .poster-overlay,
+        .poster-card.selected .poster-overlay {
+            opacity: 1;
+        }
+
+        .poster-info {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 16px 14px;
+            transform: translateY(6px);
+            transition: transform .25s;
+        }
+
+        .poster-card:hover .poster-info,
+        .poster-card.selected .poster-info {
+            transform: translateY(0);
+        }
+
+        .poster-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            line-height: 1.3;
+        }
+
+        .poster-genre {
+            font-size: 12px;
+            color: rgba(255, 255, 255, .55);
+            margin-top: 3px;
+        }
+
+        .poster-check {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            background: var(--green);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .5);
+        }
+
+        .poster-card.selected .poster-check {
+            display: flex;
+        }
+
+        .poster-check::after {
+            content: '';
+            width: 6px;
+            height: 11px;
+            border: 2.5px solid #000;
+            border-top: none;
+            border-left: none;
+            transform: rotate(45deg) translateY(-1px);
+        }
+
+        /* ---- CHIP GRID ---- */
+        .chip-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 48px;
+        }
+
+        .chip {
+            padding: 12px 24px;
+            border-radius: 100px;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all .2s;
+            user-select: none;
+        }
+
+
+
+        .home-content {
+            width: 100%;
+            max-width: 1600px;
+            margin: 0 auto;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .content-row {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+
+        .row-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            padding-left: 10px;
+        }
+
+        .row-scroller {
+            display: flex;
+            gap: 16px;
+            overflow-x: auto;
+            padding: 10px;
+            padding-bottom: 20px;
+            scroll-behavior: smooth;
+        }
+
+        .row-scroller::-webkit-scrollbar {
+            height: 6px;
+        }
+
+        .row-scroller::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 4px;
+        }
+
+        .row-scroller::-webkit-scrollbar-thumb {
+            background: rgba(255, 255, 255, 0.2);
+            border-radius: 4px;
+        }
+
+        .row-scroller .poster-card {
+            flex: 0 0 auto;
+            width: 200px;
+            /* fixed size for row items */
+        }
+
+        .chip:hover {
+            border-color: #505050;
+            color: #fff;
+            background: var(--surface2);
+            transform: translateY(-1px);
+        }
+
+        .chip.selected {
+            border-color: var(--green);
+            background: rgba(27, 241, 90, .09);
+            color: #fff;
+        }
+
+        /* ---- RADIO GROUP ---- */
+        .radio-group {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+            justify-content: center;
+            margin-bottom: 24px;
+        }
+
+        .radio-btn {
+            padding: 14px 32px;
+            border-radius: 100px;
+            border: 1.5px solid var(--border);
+            background: var(--surface);
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all .2s;
+            user-select: none;
+        }
+
+        .radio-btn:hover {
+            border-color: #505050;
+            color: #fff;
+            transform: translateY(-1px);
+        }
+
+        .radio-btn.selected {
+            border-color: var(--green);
+            background: rgba(27, 241, 90, .09);
+            color: #fff;
+        }
+
+        /* ---- STEP NAV ---- */
+        .step-nav {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            padding-top: 16px;
+            border-top: 1px solid var(--border);
+            margin-top: 8px;
+        }
+
+        .btn-back {
+            background: none;
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            color: var(--text-secondary);
+            font-size: 14px;
+            font-weight: 500;
+            padding: 13px 28px;
+            cursor: pointer;
+            transition: all .2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-back:hover {
+            border-color: #505050;
+            color: #fff;
+        }
+
+        .btn-back:disabled {
+            opacity: .3;
+            cursor: default;
+        }
+
+        .btn-next {
+            background: var(--green);
+            color: #000;
+            font-weight: 700;
+            font-size: 15px;
+            border: none;
+            border-radius: var(--radius);
+            padding: 14px 40px;
+            cursor: pointer;
+            transition: all .2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-next:hover {
+            background: var(--green-dim);
+            box-shadow: 0 6px 24px rgba(27, 241, 90, .3);
+            transform: translateY(-1px);
+        }
+
+        .btn-next:disabled {
+            background: var(--surface3);
+            color: var(--text-muted);
+            cursor: default;
+            box-shadow: none;
+            transform: none;
+        }
+
+        .btn-skip {
+            background: none;
+            border: none;
+            color: var(--text-muted);
+            font-size: 14px;
+            cursor: pointer;
+            transition: color .2s;
+            padding: 6px;
+        }
+
+        .btn-skip:hover {
+            color: var(--text-secondary);
+        }
+
+        /* ---- SPORT SUB OPTIONS ---- */
+        .sport-sub {
+            margin-top: 28px;
+            padding: 24px 28px;
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            display: none;
+            width: 100%;
+        }
+
+        .sport-sub.visible {
+            display: block;
+            animation: fadeUp .3s ease;
+        }
+
+        .sport-sub-title {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+            font-weight: 500;
+        }
+
+        /* ---- ORIGIN ROW ---- */
+        .origin-row {
+            margin-top: 40px;
+            padding-top: 36px;
+            border-top: 1px solid var(--border);
+            width: 100%;
+        }
+
+        .origin-row .step-sub {
+            text-align: center;
+            margin-bottom: 20px;
+            font-size: 17px;
+            font-weight: 600;
+            color: #fff;
+        }
+
+        /* ---- SUCCESS SCREEN ---- */
+        .success-icon {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, rgba(27, 241, 90, .2), rgba(27, 241, 90, .06));
+            border: 2px solid var(--green);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 36px;
+            animation: pulse 2s ease-in-out infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 0 rgba(27, 241, 90, .3);
+            }
+
+            50% {
+                box-shadow: 0 0 0 20px rgba(27, 241, 90, 0);
+            }
+        }
+
+        .success-title {
+            font-size: 44px;
+            font-weight: 800;
+            text-align: center;
+            margin-bottom: 14px;
+        }
+
+        .success-sub {
+            font-size: 17px;
+            color: var(--text-secondary);
+            text-align: center;
+            max-width: 520px;
+            line-height: 1.7;
+            margin-bottom: 48px;
+        }
+
+        .modules-preview {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 14px;
+            width: 100%;
+            max-width: 900px;
+            margin-bottom: 48px;
+        }
+
+        .module-chip {
+            background: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 18px 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .module-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--green);
+            flex-shrink: 0;
+        }
+
+        .module-name {
+            font-size: 14px;
+            color: var(--text-secondary);
+            font-weight: 500;
+        }
+
+        .btn-go {
+            background: var(--green);
+            color: #000;
+            font-weight: 700;
+            font-size: 17px;
+            border: none;
+            border-radius: var(--radius);
+            padding: 18px 70px;
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .btn-go:hover {
+            background: var(--green-dim);
+            box-shadow: 0 8px 32px rgba(27, 241, 90, .35);
+            transform: translateY(-1px);
+        }
+
+        /* ---- PROFILE SUMMARY ---- */
+        .profile-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 36px;
+        }
+
+        .profile-tag {
+            background: rgba(27, 241, 90, .1);
+            border: 1px solid rgba(27, 241, 90, .25);
+            border-radius: 100px;
+            padding: 8px 18px;
+            font-size: 13px;
+            color: var(--green);
+            font-weight: 500;
+        }
+
+        /* ---- VALIDATION HINT ---- */
+        .val-hint {
+            font-size: 13px;
+            color: var(--text-muted);
+            text-align: center;
+            margin-top: -36px;
+            margin-bottom: 32px;
+            transition: color .3s;
+        }
+
+        .val-hint.ok {
+            color: var(--green);
+        }
+    </style>
+</head>
+
+<body>
+
+    <header class="header">
+        <a class="logo" href="#">
+            <img src="https://cms-tabii-public-static.tabii.com/assets/tabii.svg" alt="tabii logo"
+                style="height: 28px;" />
+        </a>
+    </header>
+
+    <div class="bg-overlay"></div>
+    <div class="bg-grid"></div>
+
+    <div class="app">
+        <div class="wizard">
+            <!-- WELCOME SCREEN -->
+            <div class="screen active" id="screen-welcome">
+                <div class="welcome-icon">
+                    <svg viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M16 4C9.373 4 4 9.373 4 16s5.373 12 12 12 12-5.373 12-12S22.627 4 16 4z" fill="#1bf15a"
+                            opacity=".2" />
+                        <path d="M13 10l7 6-7 6V10z" fill="#1bf15a" />
+                    </svg>
+                </div>
+                <h1 class="welcome-title">Sana uygun içerikleri<br>birlikte keşfedelim</h1>
+                <p class="welcome-sub">Sadece birkaç hızlı seçimle sana özel bir tabii deneyimi oluşturalım. 30
+                    saniyeden az sürer.</p>
+                <div class="welcome-steps">
+                    <div class="welcome-step">
+                        <div class="ws-num">1</div>
+                        <div class="ws-label">İçerik türün</div>
+                    </div>
+                    <div class="welcome-step">
+                        <div class="ws-num">2</div>
+                        <div class="ws-label">Favori türlerin</div>
+                    </div>
+                    <div class="welcome-step">
+                        <div class="ws-num">3</div>
+                        <div class="ws-label">İzleme modun</div>
+                    </div>
+                    <div class="welcome-step">
+                        <div class="ws-num">4</div>
+                        <div class="ws-label">Spor</div>
+                    </div>
+                    <div class="welcome-step">
+                        <div class="ws-num">5</div>
+                        <div class="ws-label">Köken</div>
+                    </div>
+                    <div class="welcome-step">
+                        <div class="ws-num">6</div>
+                        <div class="ws-label">Temalar</div>
+                    </div>
+                </div>
+                <button class="btn-primary" onclick="startWizard()">Hadi Başlayalım</button>
+                <button class="btn-skip-welcome" onclick="skipAll()">Şimdi değil, ana sayfaya git</button>
+            </div>
+
+            <!-- STEP SCREENS wrapper (hidden until wizard starts) -->
+            <div id="wizard-steps" style="width:100%;display:none;flex-direction:column;align-items:center;">
+                <!-- Progress -->
+                <div class="progress-wrap">
+                    <div class="progress-steps" id="progress-dots"></div>
+                    <div class="progress-label" id="progress-label"></div>
+                </div>
+
+                <!-- STEP 1: İçerik Türü -->
+                <div class="screen" id="step-1" style="display:none;">
+                    <div class="step-header">
+                        <div class="step-tag">Adım 1/6</div>
+                        <h2 class="step-title">Hangi içerik türleri ilgini çeker?</h2>
+                        <p class="step-sub">En az 1 tane seç, birden fazla da seçebilirsin</p>
+                    </div>
+                    <div class="card-grid card-grid-3" id="grid-type"></div>
+                    <div class="val-hint" id="hint-1">En az 1 seçim yapman gerekiyor</div>
+                    <div class="step-nav">
+                        <button class="btn-back" disabled onclick="goBack()">← Geri</button>
+                        <button class="btn-skip" onclick="skipStep()">Atla</button>
+                        <button class="btn-next" id="next-1" disabled onclick="goNext()">İleri →</button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Genre / Poster -->
+                <div class="screen" id="step-2" style="display:none;">
+                    <div class="step-header">
+                        <div class="step-tag">Adım 2/6</div>
+                        <h2 class="step-title">Hangi türleri seversin?</h2>
+                        <p class="step-sub">En az 2 tane seç</p>
+                        <p class="step-hint">Örnek içeriklerle karşılaştırdık</p>
+                    </div>
+                    <div class="card-grid card-grid-6" id="grid-genre" style="margin-bottom:40px;"></div>
+                    <div class="val-hint" id="hint-2">En az 2 seçim yapman gerekiyor</div>
+                    <div class="step-nav">
+                        <button class="btn-back" onclick="goBack()">← Geri</button>
+                        <button class="btn-skip" onclick="skipStep()">Atla</button>
+                        <button class="btn-next" id="next-2" disabled onclick="goNext()">İleri →</button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Specific Contents -->
+                <div class="screen" id="step-3" style="display:none;">
+                    <div class="step-header">
+                        <div class="step-tag">Adım 3/7</div>
+                        <h2 class="step-title">Bu içeriklerden hangilerini izledin ya da izlemeyi düşünürsün?</h2>
+                        <p class="step-sub">En az 5 tane seç</p>
+                    </div>
+                    <div class="card-grid card-grid-8" id="grid-contents" style="margin-bottom:40px;"></div>
+                    <div class="val-hint" id="hint-3">En az 5 seçim yapman gerekiyor</div>
+                    <div class="step-nav">
+                        <button class="btn-back" onclick="goBack()">← Geri</button>
+                        <button class="btn-skip" onclick="skipStep()">Atla</button>
+                        <button class="btn-next" id="next-3" disabled onclick="goNext()">İleri →</button>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Mood / Motivation -->
+                <div class="screen" id="step-4" style="display:none;">
+                    <div class="step-header">
+                        <div class="step-tag">Adım 4/7</div>
+                        <h2 class="step-title">Genellikle ne izlemek istersin?</h2>
+                        <p class="step-sub">Birden fazla seçebilirsin</p>
+                    </div>
+                    <div class="card-grid card-grid-3" id="grid-mood" style="margin-bottom:40px;"></div>
+                    <div class="val-hint" id="hint-4">En az 1 seçim yapman gerekiyor</div>
+                    <div class="step-nav">
+                        <button class="btn-back" onclick="goBack()">← Geri</button>
+                        <button class="btn-skip" onclick="skipStep()">Atla</button>
+                        <button class="btn-next" id="next-4" disabled onclick="goNext()">İleri →</button>
+                    </div>
+                </div>
+
+                <!-- STEP 5: Sport -->
+                <div class="screen" id="step-5" style="display:none;">
+                    <div class="step-header">
+                        <div class="step-tag">Adım 5/7</div>
+                        <h2 class="step-title">Spor içerikleri ilgini çekiyor mu?</h2>
+                    </div>
+                    <div class="radio-group" id="radio-sport"></div>
+                    <div class="sport-sub" id="sport-sub">
+                        <div class="sport-sub-title">Hangi spor dalları?</div>
+                        <div class="chip-grid" id="chip-sport" style="justify-content:flex-start;margin-bottom:0;">
+                        </div>
+                    </div>
+                    <div style="margin-bottom:40px;"></div>
+                    <div class="step-nav">
+                        <button class="btn-back" onclick="goBack()">← Geri</button>
+                        <button class="btn-skip" onclick="skipStep()">Atla</button>
+                        <button class="btn-next" id="next-5" onclick="goNext()">İleri →</button>
+                    </div>
+                </div>
+
+                <!-- STEP 6: Origin -->
+                <div class="screen" id="step-6" style="display:none;">
+                    <div class="step-header">
+                        <div class="step-tag">Adım 6/7</div>
+                        <h2 class="step-title">Hangi yapımlar daha çok ilgini çekiyor?</h2>
+                    </div>
+                    <div class="radio-group" id="radio-origin" style="margin-top:12px;margin-bottom:0;"></div>
+                    <div style="margin-bottom:40px;"></div>
+                    <div class="step-nav">
+                        <button class="btn-back" onclick="goBack()">← Geri</button>
+                        <button class="btn-skip" onclick="skipStep()">Atla</button>
+                        <button class="btn-next" id="next-6" onclick="goNext()">İleri →</button>
+                    </div>
+                </div>
+
+                <!-- STEP 7: Themes -->
+                <div class="screen" id="step-7" style="display:none;">
+                    <div class="step-header">
+                        <div class="step-tag">Adım 7/7</div>
+                        <h2 class="step-title">Hangi temalar ilgini çeker?</h2>
+                        <p class="step-sub">İstediğin kadar seç</p>
+                    </div>
+                    <div class="chip-grid" id="chip-themes"></div>
+                    <div class="step-nav">
+                        <button class="btn-back" onclick="goBack()">← Geri</button>
+                        <button class="btn-skip" onclick="skipStep()">Atla</button>
+                        <button class="btn-next" id="next-7" onclick="goNext()">Tamamla →</button>
+                    </div>
+                </div>
+
+                <!-- SUCCESS -->
+                <div class="screen" id="step-success" style="display:none;">
+                    <div class="success-icon">
+                        <svg width="36" height="36" viewBox="0 0 36 36" fill="none">
+                            <path d="M8 18l7 7L28 11" stroke="#1bf15a" stroke-width="3" stroke-linecap="round"
+                                stroke-linejoin="round" />
+                        </svg>
+                    </div>
+                    <h2 class="success-title">Harika seçimler!</h2>
+                    <p class="success-sub" id="success-sub">Sana özel içerik önerilerin hazırlanıyor. Ana sayfanda şu
+                        modüller seni bekliyor:</p>
+                    <div class="profile-tags" id="profile-tags-display"></div>
+                    <div class="modules-preview" id="modules-preview"></div>
+                    <button class="btn-go" onclick="goHome()">tabii'ye Git →</button>
+                </div>
+            </div>
+
+            <!-- HOMEPAGE (Shown after wizard completion) -->
+            <div class="screen" id="screen-homepage"
+                style="display:none; padding: 0; align-items: flex-start; max-width: 100%;">
+                <div class="home-content" id="home-rows">
+                    <!-- Rows will be injected here by JS -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script>
+        // ─── CONTENT DATA ──────────────────────────────────────────────
+        const CONTENT = [{ "id": "521998", "title": "4 Murat", "tabii_url": "https://www.tabii.com/detail/521998", "category": "Drama Series", "genres": ["Drama", "Biography", "History"], "kids": false, "year": "1980", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/52134_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "504203", "title": "5 Mekan 5 Makam", "tabii_url": "https://www.tabii.com/detail/504203", "category": "Program", "genres": ["Culture"], "kids": false, "year": "2025", "strategy_tags": ["Ramazan"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/49821_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "374291", "title": "23 Nisan Gala Ozel", "tabii_url": "https://www.tabii.com/detail/374291", "category": "Program", "genres": ["Culture"], "kids": false, "year": "2024", "strategy_tags": ["23 Nisan"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/38093_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "342335", "title": "30 Yilin Ardindan", "tabii_url": "https://www.tabii.com/detail/342335", "category": "Documentary", "genres": ["History"], "kids": false, "year": "2022", "strategy_tags": ["Türk Halklarının Özgürlük Mücadelesi"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/49426_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "526862", "title": "72 Kogus", "tabii_url": "https://www.tabii.com/detail/526862", "category": "Film", "genres": ["Drama"], "kids": false, "year": "1979", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/52695_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "380576", "title": "1921 Mogol Devrimi", "tabii_url": "https://www.tabii.com/detail/380576", "category": "Documentary", "genres": ["History"], "kids": false, "year": "2021", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/38321_0-0-4319-2099.jpeg", "origin": "TR", "duration_band": "short" }, { "id": "436012", "title": "1938 To Aqsa Storm", "tabii_url": "https://www.tabii.com/detail/436012", "category": "Documentary", "genres": ["Politics-News", "Human Stories"], "kids": false, "year": "2023", "strategy_tags": ["Filistin"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/44508_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "563980", "title": "A Brief History Of The Future", "tabii_url": "https://www.tabii.com/detail/563980", "category": "Documentary", "genres": ["Culture", "Environment", "Science-Tech"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/56176_0-0-4319-2099.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "380726", "title": "Abay Kunanbay", "tabii_url": "https://www.tabii.com/detail/380726", "category": "Documentary", "genres": ["Biography"], "kids": false, "year": "2020", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/38352_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "517623", "title": "About Elly", "tabii_url": "https://www.tabii.com/detail/517623", "category": "Film", "genres": ["Drama", "Mystery"], "kids": false, "year": "2009", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/51621_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "546083", "title": "Acid", "tabii_url": "https://www.tabii.com/detail/546083", "category": "Film", "genres": ["Drama", "Sci-Fi"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/55385_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "573861", "title": "Adagio", "tabii_url": "https://www.tabii.com/detail/573861", "category": "Program", "genres": ["Music", "Art", "Talk"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/57154_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "547353", "title": "Adams Family1", "tabii_url": "https://www.tabii.com/detail/547353", "category": "Film", "genres": ["Comedy", "Animation"], "kids": false, "year": "2019", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/55214_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "531424", "title": "Adanis Kutsal Kavga", "tabii_url": "https://www.tabii.com/detail/531424", "category": "Film", "genres": ["Action", "Drama"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53151_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "449218", "title": "Ahiska Surgunu", "tabii_url": "https://www.tabii.com/detail/449218", "category": "Documentary", "genres": ["History", "Biography"], "kids": false, "year": "2020", "strategy_tags": ["Türklerin Kafkasya'dan Sürgünü"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/45712_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "380710", "title": "Ahlatta Ay Ve Yildiz", "tabii_url": "https://www.tabii.com/detail/380710", "category": "Documentary", "genres": ["Biography"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/38349_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "521541", "title": "Ahududu", "tabii_url": "https://www.tabii.com/detail/521541", "category": "Drama Series", "genres": ["Crime", "Drama", "Comedy"], "kids": false, "year": "1974", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/52079_0-0-4319-2099.jpeg", "origin": "TR", "duration_band": "long" }, { "id": "565760", "title": "Aile Meselesi", "tabii_url": "https://www.tabii.com/detail/565760", "category": "Film", "genres": ["Drama", "Family"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/57190_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "158587", "title": "Aile Olmak Original", "tabii_url": "https://www.tabii.com/detail/158587", "category": "Documentary", "genres": ["Human Stories"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/25266_0-0-4319-2099.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "485755", "title": "Ailem", "tabii_url": "https://www.tabii.com/detail/485755", "category": "Drama Series", "genres": ["Family"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/48049_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "535245", "title": "Ailem Candan Yakin Kalpler", "tabii_url": "https://www.tabii.com/detail/535245", "category": "Documentary", "genres": ["Human Stories"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53719_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "436440", "title": "Aipac Money Influence Us", "tabii_url": "https://www.tabii.com/detail/436440", "category": "Documentary", "genres": ["Politics-News"], "kids": false, "year": "2024", "strategy_tags": ["Filistin"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/44320_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "532822", "title": "Akdenizin Kalbinde Kktc", "tabii_url": "https://www.tabii.com/detail/532822", "category": "Program", "genres": ["History", "Politics-News"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53357_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "419847", "title": "Akif Film", "tabii_url": "https://www.tabii.com/detail/419847", "category": "Film", "genres": ["History", "Biography"], "kids": false, "year": "2021", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/42996_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "600368", "title": "Akif Idealin Pesinde", "tabii_url": "https://www.tabii.com/detail/600368", "category": "Documentary", "genres": ["Biography", "History"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/59801_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "504477", "title": "Almanyada Ramazan", "tabii_url": "https://www.tabii.com/detail/504477", "category": "Program", "genres": ["Talk"], "kids": false, "year": "2025", "strategy_tags": ["Ramazan"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/49901_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "533404", "title": "Alpha Rift", "tabii_url": "https://www.tabii.com/detail/533404", "category": "Film", "genres": ["Action", "Fantasy", "Sci-Fi"], "kids": false, "year": "2021", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53520_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "329542", "title": "Anadolu Camileri", "tabii_url": "https://www.tabii.com/detail/329542", "category": "Program", "genres": ["Culture", "Society"], "kids": false, "year": "2024", "strategy_tags": ["Ramazan"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/37101_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "396723", "title": "Anadolu Ikrami", "tabii_url": "https://www.tabii.com/detail/396723", "category": "Program", "genres": ["Culture"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/45853_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "569303", "title": "Anadolu Irfani Yolcu", "tabii_url": "https://www.tabii.com/detail/569303", "category": "Documentary", "genres": ["Human Stories"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/58176_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "578507", "title": "Anadoluda Giyimin Ayakizleri", "tabii_url": "https://www.tabii.com/detail/578507", "category": "Program", "genres": ["Culture", "History"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/58425_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "393283", "title": "Anadoluda Kurani Kerim Tilaveti", "tabii_url": "https://www.tabii.com/detail/393283", "category": "Program", "genres": ["Education", "Culture"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/39918_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "374783", "title": "Anlati", "tabii_url": "https://www.tabii.com/detail/374783", "category": "Program", "genres": ["Culture"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/38109_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "434209", "title": "Antik Miras", "tabii_url": "https://www.tabii.com/detail/434209", "category": "Program", "genres": ["History", "Culture"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/44196_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "531911", "title": "Antika Dedektifi", "tabii_url": "https://www.tabii.com/detail/531911", "category": "Documentary", "genres": ["Culture", "Human Stories", "Art"], "kids": false, "year": "2024", "strategy_tags": ["TRT Belgesel 2025"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53251_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "527983", "title": "Antrenor", "tabii_url": "https://www.tabii.com/detail/527983", "category": "Drama Series", "genres": ["Sports", "Family"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/52743_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "525077", "title": "Aqsa Ve Imam", "tabii_url": "https://www.tabii.com/detail/525077", "category": "Documentary", "genres": ["History", "Culture", "Talk"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/60395_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "164641", "title": "Arabesk Rap", "tabii_url": "https://www.tabii.com/detail/164641", "category": "Documentary", "genres": ["Music", "Entertainment"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/23798_0-0-4319-2099.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "511412", "title": "Archive", "tabii_url": "https://www.tabii.com/detail/511412", "category": "Film", "genres": ["Sci-Fi", "Mystery", "Drama", "Thriller"], "kids": false, "year": "2020", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/51046_0-0-4319-2099.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "487274", "title": "Arctic", "tabii_url": "https://www.tabii.com/detail/487274", "category": "Film", "genres": ["Adventure", "Drama", "Thriller"], "kids": false, "year": "2018", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/47853_0-0-4319-2099.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "536136", "title": "Arctic Kutup Kopekleri", "tabii_url": "https://www.tabii.com/detail/536136", "category": "Film", "genres": ["Animation", "Adventure"], "kids": false, "year": "2019", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53837_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "532188", "title": "Around World 80Days", "tabii_url": "https://www.tabii.com/detail/532188", "category": "Film", "genres": ["Animation", "Adventure"], "kids": false, "year": "2021", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53294_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "544916", "title": "Arrival", "tabii_url": "https://www.tabii.com/detail/544916", "category": "Film", "genres": ["Sci-Fi", "Drama", "Mystery"], "kids": false, "year": "2016", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/54616_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "435003", "title": "Ask Sana Benzer", "tabii_url": "https://www.tabii.com/detail/435003", "category": "Film", "genres": ["Drama"], "kids": false, "year": "2015", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/44216_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "553868", "title": "Ask Tesadufleri Sever 1", "tabii_url": "https://www.tabii.com/detail/553868", "category": "Film", "genres": ["Romance", "Drama"], "kids": false, "year": "2010", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/55479_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "554211", "title": "Ask Tesadufleri Sever 2", "tabii_url": "https://www.tabii.com/detail/554211", "category": "Film", "genres": ["Romance", "Drama"], "kids": false, "year": "2020", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/55487_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "198105", "title": "Ask Uykusu", "tabii_url": "https://www.tabii.com/detail/198105", "category": "Film", "genres": ["Drama"], "kids": false, "year": "2017", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/28843_0-0-4319-2099.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "519253", "title": "Aslan Deney Odasi", "tabii_url": "https://www.tabii.com/detail/519253", "category": "Kids", "genres": ["Education", "Science-Tech"], "kids": false, "year": "2021", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/51767_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "535524", "title": "Assassin 2023", "tabii_url": "https://www.tabii.com/detail/535524", "category": "Film", "genres": ["Action", "Sci-Fi", "Thriller"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53648_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "613939", "title": "Asylum", "tabii_url": "https://www.tabii.com/detail/613939", "category": "Drama Series", "genres": ["Thriller", "Action"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/60989_0-0-4319-2099.png", "origin": "INT", "duration_band": "short" }, { "id": "524740", "title": "At Eternitys Gate", "tabii_url": "https://www.tabii.com/detail/524740", "category": "Film", "genres": ["Drama", "Biography"], "kids": false, "year": "2018", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/52440_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "332223", "title": "Ata Tohumu", "tabii_url": "https://www.tabii.com/detail/332223", "category": "Documentary", "genres": ["Environment"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/37040_0-0-4319-2099.jpeg", "origin": "TR", "duration_band": "short" }, { "id": "391791", "title": "Avrupada Iftar Bereketi", "tabii_url": "https://www.tabii.com/detail/391791", "category": "Program", "genres": ["Education", "Culture"], "kids": false, "year": "2024", "strategy_tags": ["Ramazan"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/39913_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "486716", "title": "Ay Lav Yu Tuu", "tabii_url": "https://www.tabii.com/detail/486716", "category": "Film", "genres": ["Comedy"], "kids": false, "year": "2017", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/47754_0-0-4319-2099.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "521138", "title": "Aylabera", "tabii_url": "https://www.tabii.com/detail/521138", "category": "Kids", "genres": ["Kids"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/52022_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "499838", "title": "Ayri Telden", "tabii_url": "https://www.tabii.com/detail/499838", "category": "Kids", "genres": ["Animation"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/49357_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "612740", "title": "Ayrilik", "tabii_url": "https://www.tabii.com/detail/612740", "category": "Drama Series", "genres": ["Action"], "kids": false, "year": "2009", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/60858_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "613371", "title": "Ayse Sasa", "tabii_url": "https://www.tabii.com/detail/613371", "category": "Drama Series", "genres": ["Drama", "Biography"], "kids": false, "year": "2026", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/60936_0-0-4319-2099.png", "origin": "INT", "duration_band": "short" }, { "id": "327825", "title": "Aziz Mahmud Hudayi", "tabii_url": "https://www.tabii.com/detail/327825", "category": "Drama Series", "genres": ["History"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/36728_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "331011", "title": "Babamin Golgesi", "tabii_url": "https://www.tabii.com/detail/331011", "category": "Kids", "genres": ["Animation"], "kids": false, "year": "2016", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/37004_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "619173", "title": "Babaziz", "tabii_url": "https://www.tabii.com/detail/619173", "category": "Film", "genres": ["Drama"], "kids": false, "year": "2005", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/61828_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "569373", "title": "Babi Ali Sohbetleri", "tabii_url": "https://www.tabii.com/detail/569373", "category": "Program", "genres": ["History"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/58307_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "447315", "title": "Bakis Boslugu", "tabii_url": "https://www.tabii.com/detail/447315", "category": "Program", "genres": ["Culture", "Art"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/45571_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "180438", "title": "Bana Bir Soygun Yaz 2", "tabii_url": "https://www.tabii.com/detail/180438", "category": "Film", "genres": ["Comedy"], "kids": false, "year": "2018", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/25472_0-0-4319-2099.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "590750", "title": "Barbaros", "tabii_url": "https://www.tabii.com/detail/590750", "category": "Kids", "genres": ["Adventure", "Kids", "History", "Family"], "kids": false, "year": "2013", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/58812_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "543232", "title": "Bay Of Fires", "tabii_url": "https://www.tabii.com/detail/543232", "category": "Drama Series", "genres": ["Comedy", "Crime", "Drama"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/55315_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "545755", "title": "Bayern Munich Legend", "tabii_url": "https://www.tabii.com/detail/545755", "category": "Drama Series", "genres": ["Sports"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/54801.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "380606", "title": "Bebegimle Yeni Hayat", "tabii_url": "https://www.tabii.com/detail/380606", "category": "Program", "genres": ["Education", "Culture"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/43188_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "612561", "title": "Bedenimi Kaybettim", "tabii_url": "https://www.tabii.com/detail/612561", "category": "Film", "genres": ["Animation"], "kids": false, "year": "2019", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/60705_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "400389", "title": "Ben Ve Babam Vatan", "tabii_url": "https://www.tabii.com/detail/400389", "category": "Film", "genres": ["Culture"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/40726_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "522590", "title": "Benim Adim Mucize", "tabii_url": "https://www.tabii.com/detail/522590", "category": "Kids", "genres": ["Animation"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/52184_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "575188", "title": "Benim Guzel Sehrim", "tabii_url": "https://www.tabii.com/detail/575188", "category": "Documentary", "genres": ["Human Stories", "Culture"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/58433_0-0-4319-2099.jpeg", "origin": "TR", "duration_band": "short" }, { "id": "530815", "title": "Bergen", "tabii_url": "https://www.tabii.com/detail/530815", "category": "Film", "genres": ["Biography", "Drama"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53025_0-0-4319-2099.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "535606", "title": "Bilimin Sultanlari", "tabii_url": "https://www.tabii.com/detail/535606", "category": "Documentary", "genres": ["Biography", "History", "Drama"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/55017_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "549439", "title": "Billy The Kid", "tabii_url": "https://www.tabii.com/detail/549439", "category": "Drama Series", "genres": ["Adventure", "Drama", "Biography"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/56190_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "523143", "title": "Bir Adam Yaratmak", "tabii_url": "https://www.tabii.com/detail/523143", "category": "Drama Series", "genres": ["Drama"], "kids": false, "year": "1977", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/52251_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "531608", "title": "Bir Ceza Avukatinin Anilari", "tabii_url": "https://www.tabii.com/detail/531608", "category": "Drama Series", "genres": ["Drama", "Crime", "Mystery"], "kids": false, "year": "1979", "strategy_tags": ["Arşiv", "siyah beyaz"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53201_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "517657", "title": "Bir Dilek Tut", "tabii_url": "https://www.tabii.com/detail/517657", "category": "Film", "genres": ["Family"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/51637_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "507870", "title": "Bir Donum Noktasi 18Mart", "tabii_url": "https://www.tabii.com/detail/507870", "category": "Documentary", "genres": ["History"], "kids": false, "year": "2025", "strategy_tags": ["18 Mart"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/50650.jpeg", "origin": "TR", "duration_band": "short" }, { "id": "517191", "title": "Bir Donum Noktasi 23Nisan", "tabii_url": "https://www.tabii.com/detail/517191", "category": "Documentary", "genres": ["History"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/51560_0-0-4319-2099.jpeg", "origin": "TR", "duration_band": "long" }, { "id": "155222", "title": "Bir Dus Gordum", "tabii_url": "https://www.tabii.com/detail/155222", "category": "Film", "genres": ["Drama", "Family"], "kids": false, "year": "2020", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/26162_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "391059", "title": "Bir Hadis Bir Insan", "tabii_url": "https://www.tabii.com/detail/391059", "category": "Program", "genres": ["Education", "Culture"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/39887.jpeg", "origin": "TR", "duration_band": "short" }, { "id": "332285", "title": "Bir Hilal Ugruna Canakkale", "tabii_url": "https://www.tabii.com/detail/332285", "category": "Documentary", "genres": ["History"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/50674_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "381713", "title": "Bir Milletin Ruhu Ahmed Cevad", "tabii_url": "https://www.tabii.com/detail/381713", "category": "Documentary", "genres": ["History"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/38363_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "386977", "title": "Bir Sefin Maceralari", "tabii_url": "https://www.tabii.com/detail/386977", "category": "Documentary", "genres": ["Food"], "kids": false, "year": "2018", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53666_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "506278", "title": "Bir Sofra Bin Bereket", "tabii_url": "https://www.tabii.com/detail/506278", "category": "Program", "genres": ["Food"], "kids": false, "year": "2025", "strategy_tags": ["Ramazan"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/50426_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "506568", "title": "Bir Tariften Fazlasi", "tabii_url": "https://www.tabii.com/detail/506568", "category": "Program", "genres": ["Food"], "kids": false, "year": "2025", "strategy_tags": ["Ramazan"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/50463_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "405786", "title": "Bir Umut", "tabii_url": "https://www.tabii.com/detail/405786", "category": "Film", "genres": ["Drama"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/42142_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "486341", "title": "Bir Zamanlar Istanbul", "tabii_url": "https://www.tabii.com/detail/486341", "category": "Drama Series", "genres": ["Drama", "Romance"], "kids": false, "year": "2025", "strategy_tags": ["TRT 1 2025"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/47737_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "487291", "title": "Birlikte Yeniden", "tabii_url": "https://www.tabii.com/detail/487291", "category": "Documentary", "genres": ["Human Stories"], "kids": false, "year": "2025", "strategy_tags": ["6 Şubat Depremi"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/47880_0-0-4319-2099.jpeg", "origin": "TR", "duration_band": "short" }, { "id": "435499", "title": "Biz Size Doneriz", "tabii_url": "https://www.tabii.com/detail/435499", "category": "Film", "genres": ["Comedy"], "kids": false, "year": "2017", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/44264_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "522719", "title": "Bize Kalan", "tabii_url": "https://www.tabii.com/detail/522719", "category": "Program", "genres": ["Biography", "Culture", "Human Stories"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/52213_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "554080", "title": "Bizim Evin Halleri", "tabii_url": "https://www.tabii.com/detail/554080", "category": "Drama Series", "genres": ["Comedy", "Family"], "kids": false, "year": "2000", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/55530_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "387688", "title": "Bizim Sesler Bayram Ozel", "tabii_url": "https://www.tabii.com/detail/387688", "category": "Program", "genres": ["Music"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/38787_0-0-4319-2099.jpeg", "origin": "TR", "duration_band": "long" }, { "id": "437271", "title": "Boluk", "tabii_url": "https://www.tabii.com/detail/437271", "category": "Film", "genres": ["Drama"], "kids": false, "year": "2017", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/44446_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "546392", "title": "Book Worm", "tabii_url": "https://www.tabii.com/detail/546392", "category": "Film", "genres": ["Adventure", "Comedy"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/55323_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "549304", "title": "Boonie Bears Back To Earth", "tabii_url": "https://www.tabii.com/detail/549304", "category": "Film", "genres": ["Animation"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/55156_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "589800", "title": "Boss Level", "tabii_url": "https://www.tabii.com/detail/589800", "category": "Film", "genres": ["Action", "Comedy", "Adventure"], "kids": false, "year": "2020", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/60042_0-0-4319-2099.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "569293", "title": "Bozkirin Hafizasi", "tabii_url": "https://www.tabii.com/detail/569293", "category": "Program", "genres": ["History", "Nature"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/58237_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "436022", "title": "Britains Ominous Promise", "tabii_url": "https://www.tabii.com/detail/436022", "category": "Documentary", "genres": ["Politics-News"], "kids": false, "year": "2024", "strategy_tags": ["Filistin"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/44528_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "604294", "title": "Bts Takeover", "tabii_url": "https://www.tabii.com/detail/604294", "category": "Documentary", "genres": ["Entertainment", "Culture", "Music"], "kids": false, "year": "2020", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/60138_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "344247", "title": "Bugun 23 Nisan", "tabii_url": "https://www.tabii.com/detail/344247", "category": "Documentary", "genres": ["History", "Culture"], "kids": false, "year": "2021", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/37755_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "613934", "title": "Butchers Crossing", "tabii_url": "https://www.tabii.com/detail/613934", "category": "Film", "genres": ["Western", "Adventure"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/60987_0-0-4319-2099.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "512627", "title": "Buyuk Baligin Pesinde", "tabii_url": "https://www.tabii.com/detail/512627", "category": "Documentary", "genres": ["Culture", "Nature"], "kids": false, "year": "2024", "strategy_tags": ["Balıkçılık"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/51211_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "333502", "title": "Cagri", "tabii_url": "https://www.tabii.com/detail/333502", "category": "Film", "genres": ["Drama", "Biography", "History"], "kids": false, "year": "1976", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/37081_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "421426", "title": "Cagri Arap", "tabii_url": "https://www.tabii.com/detail/421426", "category": "Film", "genres": ["Action", "Biography", "Adventure"], "kids": false, "year": "1976", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/43125_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "535573", "title": "Caki Cevizi", "tabii_url": "https://www.tabii.com/detail/535573", "category": "Documentary", "genres": ["History", "Talk"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53684_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "392845", "title": "Calgilarin Dilinden", "tabii_url": "https://www.tabii.com/detail/392845", "category": "Documentary", "genres": ["Music"], "kids": false, "year": "2020", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/41873_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "579337", "title": "Calgilarin Dilinden Kirgizistan", "tabii_url": "https://www.tabii.com/detail/579337", "category": "Program", "genres": ["Music"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/58360_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "437283", "title": "Canfeda", "tabii_url": "https://www.tabii.com/detail/437283", "category": "Film", "genres": ["Action"], "kids": false, "year": "2018", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/44451_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "504227", "title": "Canigonulden", "tabii_url": "https://www.tabii.com/detail/504227", "category": "Program", "genres": ["Culture"], "kids": false, "year": "2025", "strategy_tags": ["Ramazan"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/49834_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "552637", "title": "Cennetin Cocuklari", "tabii_url": "https://www.tabii.com/detail/552637", "category": "Drama Series", "genres": ["Drama"], "kids": false, "year": "2025", "strategy_tags": ["TRT 1 2025-26"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/55196_0-0-4319-2099.jpeg", "origin": "TR", "duration_band": "short" }, { "id": "155267", "title": "Ceviz Agaci", "tabii_url": "https://www.tabii.com/detail/155267", "category": "Film", "genres": ["Drama"], "kids": false, "year": "2020", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/42376_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "490953", "title": "Cihangir Cumhuriyeti", "tabii_url": "https://www.tabii.com/detail/490953", "category": "Drama Series", "genres": ["Drama"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/48755_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "433523", "title": "Cirak", "tabii_url": "https://www.tabii.com/detail/433523", "category": "Drama Series", "genres": ["Action", "Crime", "Thriller"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/43957_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "189516", "title": "Cirak Belgesel", "tabii_url": "https://www.tabii.com/detail/189516", "category": "Documentary", "genres": ["Food"], "kids": false, "year": "2019", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/31635_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "569313", "title": "Cizgilerle Tarih", "tabii_url": "https://www.tabii.com/detail/569313", "category": "Program", "genres": ["History"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/58245_0-0-4319-2099.jpeg", "origin": "TR", "duration_band": "short" }, { "id": "535347", "title": "Cizginin Otesinde", "tabii_url": "https://www.tabii.com/detail/535347", "category": "Program", "genres": ["Culture", "Sports"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53614_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "328861", "title": "Cocukcuf", "tabii_url": "https://www.tabii.com/detail/328861", "category": "Kids", "genres": ["Animation", "Education"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/36945_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "159686", "title": "Cok Guzel Hareketler Cocuk", "tabii_url": "https://www.tabii.com/detail/159686", "category": "Program", "genres": ["Comedy", "Entertainment"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/25016_0-0-4319-2099.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "333507", "title": "Col Aslani", "tabii_url": "https://www.tabii.com/detail/333507", "category": "Film", "genres": ["Biography", "Drama", "History"], "kids": false, "year": "1980", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/37091_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "435494", "title": "Col Kutuphaneleri", "tabii_url": "https://www.tabii.com/detail/435494", "category": "Documentary", "genres": ["Culture", "History"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/44259_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "535360", "title": "Compulsion", "tabii_url": "https://www.tabii.com/detail/535360", "category": "Drama Series", "genres": ["Drama"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53620_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "573525", "title": "Concordia", "tabii_url": "https://www.tabii.com/detail/573525", "category": "Drama Series", "genres": ["Drama", "Thriller"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/56866_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "418444", "title": "Corsage", "tabii_url": "https://www.tabii.com/detail/418444", "category": "Film", "genres": ["Drama"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/42935_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "604589", "title": "Cranston Academy", "tabii_url": "https://www.tabii.com/detail/604589", "category": "Kids", "genres": ["Animation", "Family"], "kids": false, "year": "2020", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/60162_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "557581", "title": "Creed", "tabii_url": "https://www.tabii.com/detail/557581", "category": "Film", "genres": ["Drama", "Biography"], "kids": false, "year": "2015", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/55495_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "565884", "title": "Creed 2", "tabii_url": "https://www.tabii.com/detail/565884", "category": "Film", "genres": ["Action", "Drama"], "kids": false, "year": "2018", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/56395_0-0-4319-2099.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "581515", "title": "Creed 3", "tabii_url": "https://www.tabii.com/detail/581515", "category": "Film", "genres": ["Action", "Drama"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/59997_0-0-4319-2099.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "604614", "title": "Crossfire", "tabii_url": "https://www.tabii.com/detail/604614", "category": "Drama Series", "genres": ["Drama", "Thriller"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/60171_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "326703", "title": "Cumbur Cemaat Kamp Rzn Ozl", "tabii_url": "https://www.tabii.com/detail/326703", "category": "Kids", "genres": ["Animation"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/36660_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "6406", "title": "Cumhuriyet", "tabii_url": "https://www.tabii.com/detail/6406", "category": "Drama Series", "genres": ["History", "War"], "kids": false, "year": "1998", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/51159_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "523836", "title": "Cumhuriyetin Mimari Eserleri", "tabii_url": "https://www.tabii.com/detail/523836", "category": "Program", "genres": ["Art"], "kids": false, "year": "2025", "strategy_tags": ["TRT 2 2025"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/52305_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "402507", "title": "Cyprus 1974", "tabii_url": "https://www.tabii.com/detail/402507", "category": "Documentary", "genres": ["History", "Politics-News"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/41637_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "394107", "title": "Daha Dogrusu", "tabii_url": "https://www.tabii.com/detail/394107", "category": "Program", "genres": ["Education", "Culture"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/45844_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "524755", "title": "Daniel Blake", "tabii_url": "https://www.tabii.com/detail/524755", "category": "Film", "genres": ["Drama"], "kids": false, "year": "2016", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/52449_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "375135", "title": "Darbelerin Pusulasi 27 Mayis", "tabii_url": "https://www.tabii.com/detail/375135", "category": "Documentary", "genres": ["History"], "kids": false, "year": "2021", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/38115.jpeg", "origin": "TR", "duration_band": "long" }, { "id": "523801", "title": "Darisi Basiniza", "tabii_url": "https://www.tabii.com/detail/523801", "category": "Drama Series", "genres": ["Comedy"], "kids": false, "year": "1976", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/52295_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "539502", "title": "Daughters Of Fire", "tabii_url": "https://www.tabii.com/detail/539502", "category": "Drama Series", "genres": ["Drama", "History"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/55773_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "588442", "title": "Dede Korkut", "tabii_url": "https://www.tabii.com/detail/588442", "category": "Kids", "genres": ["Kids"], "kids": false, "year": "2011", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/58486.jpeg", "origin": "TR", "duration_band": "short" }, { "id": "334855", "title": "Dedektif Reptir", "tabii_url": "https://www.tabii.com/detail/334855", "category": "Kids", "genres": ["Animation"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/37257_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "530906", "title": "Deli Ask", "tabii_url": "https://www.tabii.com/detail/530906", "category": "Film", "genres": ["Comedy"], "kids": false, "year": "2017", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53035_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "433576", "title": "Deli Ormanli", "tabii_url": "https://www.tabii.com/detail/433576", "category": "Film", "genres": ["Drama"], "kids": false, "year": "2016", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/43971_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "518341", "title": "Demir Kafes", "tabii_url": "https://www.tabii.com/detail/518341", "category": "Program", "genres": ["Talk", "Culture"], "kids": false, "year": "2025", "strategy_tags": ["TRT 2 2025"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/51710_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "529145", "title": "Demolition", "tabii_url": "https://www.tabii.com/detail/529145", "category": "Film", "genres": ["Drama"], "kids": false, "year": "2015", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/52767_0-0-4319-2099.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "363569", "title": "Desperate Measures", "tabii_url": "https://www.tabii.com/detail/363569", "category": "Drama Series", "genres": ["Drama"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/37828_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "555851", "title": "Detroit", "tabii_url": "https://www.tabii.com/detail/555851", "category": "Film", "genres": ["Crime", "Drama"], "kids": false, "year": "2017", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/55462_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "619699", "title": "Diego Maradona", "tabii_url": "https://www.tabii.com/detail/619699", "category": "Documentary", "genres": ["Biography"], "kids": false, "year": "2019", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/61865_0-0-4319-2099.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "436032", "title": "Digital Occupation", "tabii_url": "https://www.tabii.com/detail/436032", "category": "Documentary", "genres": ["Politics-News", "Human Stories"], "kids": false, "year": "2024", "strategy_tags": ["Filistin"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/44485.jpeg", "origin": "TR", "duration_band": "short" }, { "id": "342390", "title": "Dikey Rota", "tabii_url": "https://www.tabii.com/detail/342390", "category": "Documentary", "genres": ["Adventure"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/37694_0-0-8639-4199.png", "origin": "TR", "duration_band": "long" }, { "id": "589344", "title": "Dikkat Balonu Rzn Ozl", "tabii_url": "https://www.tabii.com/detail/589344", "category": "Kids", "genres": ["Animation"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/58608_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "434568", "title": "Dogal Tehdit Afetler", "tabii_url": "https://www.tabii.com/detail/434568", "category": "Documentary", "genres": ["Environment", "Nature"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/44095_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "590147", "title": "Dogu Demirkol Kusak Arasi", "tabii_url": "https://www.tabii.com/detail/590147", "category": "Program", "genres": ["Comedy"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/58693_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "578402", "title": "Dolmabahcede 10Kasim 1938", "tabii_url": "https://www.tabii.com/detail/578402", "category": "Documentary", "genres": ["Biography", "History"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/57456_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "550159", "title": "Donum Noktasi 30Ag", "tabii_url": "https://www.tabii.com/detail/550159", "category": "Film", "genres": ["History"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/55003_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "393124", "title": "Dost Yuzler", "tabii_url": "https://www.tabii.com/detail/393124", "category": "Program", "genres": ["Education", "Culture"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/39883_0-0-4319-2099.jpeg", "origin": "TR", "duration_band": "short" }, { "id": "521556", "title": "Dugum Program", "tabii_url": "https://www.tabii.com/detail/521556", "category": "Program", "genres": ["Art"], "kids": false, "year": "2025", "strategy_tags": ["TRT 2 2025"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/52083_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "415940", "title": "Dumlupinardan Zafere", "tabii_url": "https://www.tabii.com/detail/415940", "category": "Documentary", "genres": ["History"], "kids": false, "year": "2014", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/42698_0-0-4319-2099.jpeg", "origin": "TR", "duration_band": "short" }, { "id": "409647", "title": "Dunya Surgunu", "tabii_url": "https://www.tabii.com/detail/409647", "category": "Documentary", "genres": [], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/42676_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "414648", "title": "Dunyada Kadin Olmak", "tabii_url": "https://www.tabii.com/detail/414648", "category": "Documentary", "genres": ["Human Stories", "Culture"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/42556_0-0-8639-4199.png", "origin": "TR", "duration_band": "short" }, { "id": "158607", "title": "Dunyanin Obur Yuzu", "tabii_url": "https://www.tabii.com/detail/158607", "category": "Documentary", "genres": ["Culture", "Society", "Human Stories"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/51681_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "376790", "title": "Dunyayi Darp Edenler", "tabii_url": "https://www.tabii.com/detail/376790", "category": "Documentary", "genres": ["History"], "kids": false, "year": "2021", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/38168_0-0-4319-2099.jpeg", "origin": "TR", "duration_band": "long" }, { "id": "524023", "title": "Dus Fircasi", "tabii_url": "https://www.tabii.com/detail/524023", "category": "Kids", "genres": ["Animation"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/52340_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "392776", "title": "Duvar", "tabii_url": "https://www.tabii.com/detail/392776", "category": "Film", "genres": ["Drama"], "kids": false, "year": "2019", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/42295_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "592685", "title": "Duvarlarin Otesinde", "tabii_url": "https://www.tabii.com/detail/592685", "category": "Program", "genres": ["Music"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/59473_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "566204", "title": "Duyarli Tilki", "tabii_url": "https://www.tabii.com/detail/566204", "category": "Kids", "genres": ["Environment"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/58454_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "395219", "title": "Ece Erken Ile Kahve Molasi", "tabii_url": "https://www.tabii.com/detail/395219", "category": "Program", "genres": ["Culture"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/45837_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "373508", "title": "Edebiyat Dunyasi 2024", "tabii_url": "https://www.tabii.com/detail/373508", "category": "Program", "genres": ["Art", "Culture", "Talk"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/38296_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "602381", "title": "Edebiyatimizi Cizmek", "tabii_url": "https://www.tabii.com/detail/602381", "category": "Program", "genres": ["Art", "Culture"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/59929_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "393977", "title": "Efendimizin 24Saati", "tabii_url": "https://www.tabii.com/detail/393977", "category": "Program", "genres": ["Education", "Culture"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/45862_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "546168", "title": "El Hijo Zurdo", "tabii_url": "https://www.tabii.com/detail/546168", "category": "Drama Series", "genres": ["Drama"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/54728_0-0-4319-2099.png", "origin": "INT", "duration_band": "short" }, { "id": "621668", "title": "El Turco", "tabii_url": "https://www.tabii.com/detail/621668", "category": "Documentary", "genres": ["Sports", "Biography"], "kids": false, "year": "2026", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/62116_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "441128", "title": "Elections Amid Gaza War", "tabii_url": "https://www.tabii.com/detail/441128", "category": "Documentary", "genres": ["Politics-News"], "kids": false, "year": "2024", "strategy_tags": ["Filistin"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/44860_0-0-4319-2099.jpeg", "origin": "TR", "duration_band": "short" }, { "id": "423005", "title": "Elif Ve Arkadaslari Kapadokya", "tabii_url": "https://www.tabii.com/detail/423005", "category": "Film", "genres": ["Kids"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/43392_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "557791", "title": "Eltilerin Savasi", "tabii_url": "https://www.tabii.com/detail/557791", "category": "Film", "genres": ["Comedy"], "kids": false, "year": "2019", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/55763.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "491966", "title": "Elveda", "tabii_url": "https://www.tabii.com/detail/491966", "category": "Film", "genres": ["Comedy", "Drama"], "kids": false, "year": "2019", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/48800_0-0-4319-2099.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "398083", "title": "En Uzun Gece", "tabii_url": "https://www.tabii.com/detail/398083", "category": "Program", "genres": ["Society"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/40459_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "382138", "title": "Enver Pasa", "tabii_url": "https://www.tabii.com/detail/382138", "category": "Documentary", "genres": ["Biography"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/38405_0-0-4319-2099.jpeg", "origin": "TR", "duration_band": "short" }, { "id": "179493", "title": "Eo", "tabii_url": "https://www.tabii.com/detail/179493", "category": "Film", "genres": ["Drama"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/25297_0-0-4319-2099.jpeg", "origin": "INT", "duration_band": "long" }, { "id": "537902", "title": "Escape From Mogadishu2021", "tabii_url": "https://www.tabii.com/detail/537902", "category": "Film", "genres": ["Action", "Drama", "Thriller"], "kids": false, "year": "2021", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53996_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "336414", "title": "Eskiz", "tabii_url": "https://www.tabii.com/detail/336414", "category": "Program", "genres": ["Art"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/37347_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "398664", "title": "Espas", "tabii_url": "https://www.tabii.com/detail/398664", "category": "Program", "genres": ["Culture"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/41713_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "604649", "title": "Ezra", "tabii_url": "https://www.tabii.com/detail/604649", "category": "Film", "genres": ["Drama", "Comedy"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/60182_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "504179", "title": "Fabrika Ayari", "tabii_url": "https://www.tabii.com/detail/504179", "category": "Program", "genres": ["Talk", "Culture", "Human Stories"], "kids": false, "year": "2025", "strategy_tags": ["Ramazan"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/49809_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "530928", "title": "Fall", "tabii_url": "https://www.tabii.com/detail/530928", "category": "Film", "genres": ["Thriller"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53043_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "536789", "title": "Fallen", "tabii_url": "https://www.tabii.com/detail/536789", "category": "Drama Series", "genres": ["Fantasy", "Drama"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53896_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "530718", "title": "Fatma Kayaci Hikayesi", "tabii_url": "https://www.tabii.com/detail/530718", "category": "Documentary", "genres": ["Biography"], "kids": false, "year": "2021", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53002_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "477240", "title": "Felsefenin Seruveni", "tabii_url": "https://www.tabii.com/detail/477240", "category": "Program", "genres": ["Talk", "Culture"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/51837_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "377966", "title": "Fethin Izinde", "tabii_url": "https://www.tabii.com/detail/377966", "category": "Program", "genres": ["Culture", "Education"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/38253_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "612580", "title": "Final Set", "tabii_url": "https://www.tabii.com/detail/612580", "category": "Film", "genres": ["Sports", "Drama"], "kids": false, "year": "2020", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/60722_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "536171", "title": "Finding Steve Mcqueen", "tabii_url": "https://www.tabii.com/detail/536171", "category": "Film", "genres": ["Crime", "Drama"], "kids": false, "year": "2019", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53852_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "434428", "title": "Firincinin Karisi", "tabii_url": "https://www.tabii.com/detail/434428", "category": "Film", "genres": ["Comedy"], "kids": false, "year": "2019", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/44179_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "537165", "title": "Follow The Money", "tabii_url": "https://www.tabii.com/detail/537165", "category": "Drama Series", "genres": ["Crime", "Drama", "Thriller"], "kids": false, "year": "2016", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/59496_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "604661", "title": "Footballs Financial Scandal", "tabii_url": "https://www.tabii.com/detail/604661", "category": "Documentary", "genres": ["Reality", "Sports"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/60187_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "530824", "title": "Forma Balkan Gonul Sahalari", "tabii_url": "https://www.tabii.com/detail/530824", "category": "Documentary", "genres": ["Human Stories"], "kids": false, "year": "2024", "strategy_tags": ["TRT Belgesel 2025"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/53015_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "477493", "title": "Fotografcinin Kitabi", "tabii_url": "https://www.tabii.com/detail/477493", "category": "Program", "genres": ["Art"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/51965_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "508632", "title": "Fransada Ramazan", "tabii_url": "https://www.tabii.com/detail/508632", "category": "Program", "genres": ["Culture"], "kids": false, "year": "2025", "strategy_tags": ["Ramazan"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/50683_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "571459", "title": "Fugitive Crypto Queen", "tabii_url": "https://www.tabii.com/detail/571459", "category": "Documentary", "genres": ["Biography", "Crime"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/56716_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "512323", "title": "Galip Mulayim Rzn Ozl", "tabii_url": "https://www.tabii.com/detail/512323", "category": "Kids", "genres": ["Animation"], "kids": false, "year": "2025", "strategy_tags": ["Ramazan"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/51184.jpeg", "origin": "TR", "duration_band": "short" }, { "id": "438813", "title": "Gassal", "tabii_url": "https://www.tabii.com/detail/438813", "category": "Drama Series", "genres": ["Comedy", "Drama"], "kids": false, "year": "2024", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/52563_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "555785", "title": "Gaza In Frame", "tabii_url": "https://www.tabii.com/detail/555785", "category": "Documentary", "genres": ["Human Stories", "Art", "Politics-News"], "kids": false, "year": "2025", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/55394_0-0-4319-2099.jpeg", "origin": "TR", "duration_band": "short" }, { "id": "524745", "title": "Gazas Missing", "tabii_url": "https://www.tabii.com/detail/524745", "category": "Documentary", "genres": ["Politics-News", "Human Stories", "War"], "kids": false, "year": "2025", "strategy_tags": ["Filistin"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/52435_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "436037", "title": "Gazas Shadow Uk Election", "tabii_url": "https://www.tabii.com/detail/436037", "category": "Documentary", "genres": ["Politics-News", "Human Stories"], "kids": false, "year": "2024", "strategy_tags": ["Filistin"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/44337_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "436042", "title": "Gazze Seridi", "tabii_url": "https://www.tabii.com/detail/436042", "category": "Documentary", "genres": ["Politics-News", "Human Stories"], "kids": false, "year": "2023", "strategy_tags": ["Filistin"], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/44316_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "374358", "title": "Geldikleri Gibi", "tabii_url": "https://www.tabii.com/detail/374358", "category": "Documentary", "genres": ["History"], "kids": false, "year": "2019", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/38098_0-0-4319-2099.png", "origin": "TR", "duration_band": "short" }, { "id": "429032", "title": "Gelecegi Kodlayanlar", "tabii_url": "https://www.tabii.com/detail/429032", "category": "Documentary", "genres": ["Science-Tech"], "kids": false, "year": "2023", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/43593_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "435088", "title": "Gelecegin Iletisimcileri", "tabii_url": "https://www.tabii.com/detail/435088", "category": "Program", "genres": ["Culture", "Talk"], "kids": false, "year": "2015", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/44206_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }, { "id": "554282", "title": "Gelecek 2121", "tabii_url": "https://www.tabii.com/detail/554282", "category": "Film", "genres": ["Drama", "Sci-Fi"], "kids": false, "year": "2022", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/55361_0-0-4319-2099.png", "origin": "INT", "duration_band": "long" }, { "id": "435824", "title": "Gelenegin Kalp Atislari", "tabii_url": "https://www.tabii.com/detail/435824", "category": "Program", "genres": ["Culture", "Talk"], "kids": false, "year": "2019", "strategy_tags": [], "poster": "https://cms-tabii-public-image.tabii.com/int/webp/w1600/q88/44775_0-0-4319-2099.png", "origin": "TR", "duration_band": "long" }];
+
+        // ─── STATE ─────────────────────────────────────────────────────
+        let currentStep = 0;
+        const selections = {
+            types: [],
+            genres: [],
+            contents: [],
+            moods: [],
+            sport: null,
+            sportSubs: [],
+            origin: null,
+            themes: []
+        };
+
+        // ─── STATIC DATA ───────────────────────────────────────────────
+        const CONTENT_TYPES = [
+            { id: 'dizi', label: 'Dizi', iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="15" rx="2" ry="2"></rect><polyline points="17 2 12 7 7 2"></polyline></svg>', cat: 'Drama Series' },
+            { id: 'film', label: 'Film', iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="2.18" ry="2.18"></rect><line x1="7" y1="2" x2="7" y2="22"></line><line x1="17" y1="2" x2="17" y2="22"></line><line x1="2" y1="12" x2="22" y2="12"></line><line x1="2" y1="7" x2="7" y2="7"></line><line x1="2" y1="17" x2="7" y2="17"></line><line x1="17" y1="17" x2="22" y2="17"></line><line x1="17" y1="7" x2="22" y2="7"></line></svg>', cat: 'Film' },
+            { id: 'belgesel', label: 'Belgesel', iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="23 7 16 12 23 17 23 7"></polygon><rect x="1" y="5" width="15" height="14" rx="2" ry="2"></rect></svg>', cat: 'Documentary' },
+            { id: 'cocuk', label: 'Çocuk', iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm0 18c-4.41 0-8-3.59-8-8s3.59-8 8-8 8 3.59 8 8-3.59 8-8 8zm-2.5-9A1.5 1.5 0 1 1 9.5 8 1.5 1.5 0 0 1 9.5 11zm5 0A1.5 1.5 0 1 1 14.5 8 1.5 1.5 0 0 1 14.5 11zm-4.5 5.5c2 0 4-1.5 4.5-3.5H7.5c.5 2 2.5 3.5 4.5 3.5z"></path></svg>', cat: 'Kids' },
+            { id: 'spor', label: 'Spor', iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><polygon points="12 6 16.5 10 14 15.5 10 15.5 7.5 10"></polygon><line x1="12" y1="2" x2="12" y2="6"></line><line x1="22" y1="12" x2="16.5" y2="10"></line><line x1="18.5" y1="19.5" x2="14" y2="15.5"></line><line x1="5.5" y1="19.5" x2="10" y2="15.5"></line><line x1="2" y1="12" x2="7.5" y2="10"></line></svg>', cat: 'Sports' },
+            { id: 'program', label: 'Program', iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"></path><path d="M19 10v2a7 7 0 0 1-14 0v-2"></path><line x1="12" y1="19" x2="12" y2="23"></line><line x1="8" y1="23" x2="16" y2="23"></line></svg>', cat: 'Program' },
+        ];
+
+        const GENRES = [
+            { id: 'aksiyon', label: 'Aksiyon', cat: 'Action' },
+            { id: 'dram', label: 'Dram', cat: 'Drama' },
+            { id: 'komedi', label: 'Komedi', cat: 'Comedy' },
+            { id: 'gerilim', label: 'Gerilim', cat: 'Thriller' },
+            { id: 'polisiye', label: 'Polisiye', cat: 'Crime' },
+            { id: 'tarih', label: 'Tarih', cat: 'History' },
+            { id: 'romantik', label: 'Romantik', cat: 'Romance' },
+            { id: 'biyografi', label: 'Biyografi', cat: 'Biography' },
+            { id: 'macera', label: 'Macera', cat: 'Adventure' },
+            { id: 'bilimkurgu', label: 'Bilim Kurgu', cat: 'Sci-Fi' },
+            { id: 'aile', label: 'Aile', cat: 'Family' },
+            { id: 'animasyon', label: 'Animasyon', cat: 'Animation' },
+        ];
+
+        const MOODS = [
+            { id: 'kafa', label: 'Kafa dağıtmalık', iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M8 14s1.5 2 4 2 4-2 4-2"></path><line x1="9" y1="9" x2="9.01" y2="9"></line><line x1="15" y1="9" x2="15.01" y2="9"></line></svg>' },
+            { id: 'suruklayici', label: 'Sürükleyici hikayeler', iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.38-.5-2-1-3-1.072-2.143-.224-4.054 2-6 .5 2.5 2 4.9 4 6.5 2 1.6 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.153.433-2.294 1-3a2.5 2.5 0 0 0 2.5 2.5z"></path></svg>' },
+            { id: 'gercek', label: 'Gerçek olaylar', iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path></svg>' },
+            { id: 'ailece', label: 'Ailece izlenecekler', iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="9" cy="7" r="4"></circle><path d="M23 21v-2a4 4 0 0 0-3-3.87"></path><path d="M16 3.13a4 4 0 0 1 0 7.75"></path></svg>' },
+            { id: 'kisa', label: 'Kısa & hızlı içerikler', iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>' },
+            { id: 'duygusal', label: 'Duygusal hikayeler', iconSvg: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78z"></path></svg>' },
+        ];
+
+        const SPORT_OPTIONS = [
+            { id: 'futbol', label: 'Futbol' },
+            { id: 'basketbol', label: 'Basketbol' },
+            { id: 'ozetler', label: 'Özetler' },
+            { id: 'maconce', label: 'Maç Önü / Sonrası' },
+            { id: 'spordok', label: 'Spor Belgeseli' },
+        ];
+
+        const ORIGIN_OPTIONS = [
+            { id: 'yerli', label: 'Yerli' },
+            { id: 'yabanci', label: 'Yabancı' },
+            { id: 'karisik', label: 'Her ikisi de' },
+        ];
+
+        const THEMES = [
+            'Tarih', 'Suç', 'Aile', 'Gençlik', 'Siyaset', 'Spor',
+            'İnanç & Kültür', 'Doğa', 'Teknoloji', 'Yaşam', 'Savaş',
+            'Romantizm', 'Fantezi', 'Psikoloji', 'Dedektif',
+        ];
+
+        // ─── HELPERS ───────────────────────────────────────────────────
+        function getPosterForGenre(genreCat) {
+            const matches = CONTENT.filter(c => c.genres.some(g => g.toLowerCase().includes(genreCat.toLowerCase())));
+            if (matches.length) return matches[Math.floor(Math.random() * Math.min(matches.length, 5))];
+            return CONTENT[Math.floor(Math.random() * CONTENT.length)];
+        }
+
+        function toggle(arr, val) {
+            const i = arr.indexOf(val);
+            if (i === -1) arr.push(val); else arr.splice(i, 1);
+        }
+
+        function updateNext(stepNum, arr, min) {
+            const btn = document.getElementById(`next-${stepNum}`);
+            const hint = document.getElementById(`hint-${stepNum}`);
+            if (!btn) return;
+            const ok = arr.length >= min;
+            btn.disabled = !ok;
+            if (hint) {
+                hint.textContent = ok ? `✓ ${arr.length} seçim yapıldı` : `En az ${min} seçim yapman gerekiyor`;
+                hint.className = 'val-hint' + (ok ? ' ok' : '');
+            }
+        }
+
+        // ─── RENDER FUNCTIONS ──────────────────────────────────────────
+        function renderTypeGrid() {
+            const grid = document.getElementById('grid-type');
+            grid.innerHTML = '';
+            CONTENT_TYPES.forEach(t => {
+                const el = document.createElement('div');
+                el.className = 'option-card';
+                el.id = 'type-' + t.id;
+                el.innerHTML = `<div class="oc-icon">${t.iconSvg}</div><div class="oc-label">${t.label}</div><div class="oc-check"></div>`;
+                el.onclick = () => {
+                    toggle(selections.types, t.id);
+                    el.classList.toggle('selected');
+                    updateNext(1, selections.types, 1);
+                };
+                grid.appendChild(el);
+            });
+        }
+
+        function renderGenreGrid() {
+            const grid = document.getElementById('grid-genre');
+            grid.innerHTML = '';
+            GENRES.forEach(g => {
+                const content = getPosterForGenre(g.cat);
+                const el = document.createElement('div');
+                el.className = 'poster-card';
+                el.id = 'genre-' + g.id;
+                el.innerHTML = `
+      <img src="${content.poster}" alt="${g.label}" loading="lazy"
+           onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22300%22><rect width=%22200%22 height=%22300%22 fill=%22%23222%22/><text x=%2250%%22 y=%2250%%22 font-family=%22sans-serif%22 font-size=%2214%22 fill=%22%23555%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>${g.label}</text></svg>'">
+      <div class="poster-overlay"></div>
+      <div class="poster-info">
+        <div class="poster-title">${g.label}</div>
+        <div class="poster-genre">${content.genres.slice(0, 2).join(' · ') || ''}</div>
+      </div>
+      <div class="poster-check"></div>`;
+                el.onclick = () => {
+                    toggle(selections.genres, g.id);
+                    el.classList.toggle('selected');
+                    updateNext(2, selections.genres, 2);
+                };
+                grid.appendChild(el);
+            });
+        }
+
+        function renderMoodGrid() {
+            const grid = document.getElementById('grid-mood');
+            grid.innerHTML = '';
+            MOODS.forEach(m => {
+                const el = document.createElement('div');
+                el.className = 'option-card';
+                el.id = 'mood-' + m.id;
+                el.innerHTML = `<div class="oc-icon">${m.iconSvg}</div><div class="oc-label">${m.label}</div><div class="oc-check"></div>`;
+                el.onclick = () => {
+                    toggle(selections.moods, m.id);
+                    el.classList.toggle('selected');
+                    updateNext(4, selections.moods, 1);
+                };
+                grid.appendChild(el);
+            });
+        }
+
+        function renderContentsGrid() {
+            const grid = document.getElementById('grid-contents');
+            grid.innerHTML = '';
+
+            // Get 80 contents from the predefined CONTENT array
+            const showContents = CONTENT.slice(0, 80);
+
+            showContents.forEach(c => {
+                const el = document.createElement('div');
+                el.className = 'poster-card';
+                el.id = 'content-' + c.id;
+                el.innerHTML = `
+      <img src="${c.poster}" alt="${c.title}" loading="lazy"
+           onerror="this.src='data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22300%22><rect width=%22200%22 height=%22300%22 fill=%22%23222%22/><text x=%2250%%22 y=%2250%%22 font-family=%22sans-serif%22 font-size=%2214%22 fill=%22%23555%22 text-anchor=%22middle%22 dominant-baseline=%22middle%22>${c.title}</text></svg>'">
+      <div class="poster-overlay"></div>
+      <div class="poster-info" style="align-items: center; justify-content: center; text-align: center;">
+        <div class="poster-title" style="font-size: 14px;">${c.title}</div>
+      </div>
+      <div class="poster-check"></div>`;
+                el.onclick = () => {
+                    toggle(selections.contents, c.id);
+                    el.classList.toggle('selected');
+                    updateNext(3, selections.contents, 5);
+                };
+                grid.appendChild(el);
+            });
+        }
+
+        function renderStep4() {
+            // Sport radio
+            const radioSport = document.getElementById('radio-sport');
+            radioSport.innerHTML = '';
+            [['evet', 'Evet'], ['bazen', 'Arada sırada'], ['hayir', 'Hayır']].forEach(([id, label]) => {
+                const el = document.createElement('div');
+                el.className = 'radio-btn';
+                el.id = 'sport-' + id;
+                el.textContent = label;
+                el.onclick = () => {
+                    document.querySelectorAll('#radio-sport .radio-btn').forEach(b => b.classList.remove('selected'));
+                    el.classList.add('selected');
+                    selections.sport = id;
+                    document.getElementById('sport-sub').classList.toggle('visible', id === 'evet');
+                };
+                radioSport.appendChild(el);
+            });
+
+            // Sport sub-chips
+            const chipSport = document.getElementById('chip-sport');
+            chipSport.innerHTML = '';
+            SPORT_OPTIONS.forEach(s => {
+                const el = document.createElement('div');
+                el.className = 'chip';
+                el.textContent = s.label;
+                el.onclick = () => {
+                    toggle(selections.sportSubs, s.id);
+                    el.classList.toggle('selected');
+                };
+                chipSport.appendChild(el);
+            });
+
+            // Origin radio
+            const radioOrigin = document.getElementById('radio-origin');
+            radioOrigin.innerHTML = '';
+            ORIGIN_OPTIONS.forEach(o => {
+                const el = document.createElement('div');
+                el.className = 'radio-btn';
+                el.id = 'origin-' + o.id;
+                el.textContent = o.label;
+                el.onclick = () => {
+                    document.querySelectorAll('#radio-origin .radio-btn').forEach(b => b.classList.remove('selected'));
+                    el.classList.add('selected');
+                    selections.origin = o.id;
+                };
+                radioOrigin.appendChild(el);
+            });
+        }
+
+        function renderThemeChips() {
+            const grid = document.getElementById('chip-themes');
+            grid.innerHTML = '';
+            THEMES.forEach(t => {
+                const el = document.createElement('div');
+                el.className = 'chip';
+                el.textContent = t;
+                el.onclick = () => {
+                    toggle(selections.themes, t);
+                    el.classList.toggle('selected');
+                };
+                grid.appendChild(el);
+            });
+        }
+
+        // ─── PROGRESS BAR ──────────────────────────────────────────────
+        const STEP_LABELS = ['İçerik Türü', 'Türler', 'İçerikler', 'İzleme Modu', 'Spor', 'Köken', 'Temalar'];
+        function updateProgress(step) {
+            const dots = document.getElementById('progress-dots');
+            const label = document.getElementById('progress-label');
+            dots.innerHTML = '';
+            STEP_LABELS.forEach((lbl, i) => {
+                const dot = document.createElement('div');
+                dot.className = 'progress-step-dot' + (i < step ? ' done' : i === step ? ' active' : '');
+                dot.textContent = i < step ? '✓' : (i + 1);
+                dots.appendChild(dot);
+                if (i < STEP_LABELS.length - 1) {
+                    const line = document.createElement('div');
+                    line.className = 'progress-line' + (i < step ? ' done' : '');
+                    dots.appendChild(line);
+                }
+            });
+            label.innerHTML = `Adım <span>${step + 1}</span> / ${STEP_LABELS.length} — <span>${STEP_LABELS[step]}</span>`;
+        }
+
+        // ─── NAVIGATION ────────────────────────────────────────────────
+        function showScreen(id) {
+            document.querySelectorAll('.screen').forEach(s => s.style.display = 'none');
+            const el = document.getElementById(id);
+            if (el) { el.style.display = 'flex'; el.style.animation = 'none'; void el.offsetWidth; el.style.animation = ''; }
+        }
+
+        function startWizard() {
+            document.getElementById('screen-welcome').style.display = 'none';
+            const ws = document.getElementById('wizard-steps');
+            ws.style.display = 'flex';
+            currentStep = 1;
+            renderTypeGrid();
+            renderGenreGrid();
+            renderContentsGrid();
+            renderMoodGrid();
+            renderStep4();
+            renderThemeChips();
+            showScreen('step-1');
+            updateProgress(0);
+            window.scrollTo(0, 0);
+        }
+
+        function goNext() {
+            if (currentStep < 7) {
+                currentStep++;
+                showScreen(`step-${currentStep}`);
+                updateProgress(currentStep - 1);
+                window.scrollTo(0, 0);
+            } else {
+                showSuccess();
+            }
+        }
+
+        function goBack() {
+            if (currentStep > 1) {
+                currentStep--;
+                showScreen(`step-${currentStep}`);
+                updateProgress(currentStep - 1);
+                window.scrollTo(0, 0);
+            }
+        }
+
+        function skipStep() { goNext(); }
+
+        function skipAll() {
+            // Simulate going to home — refresh to show welcome again or redirect
+            alert('Ana sayfaya yönlendiriliyorsunuz...');
+        }
+
+        // ─── SUCCESS ───────────────────────────────────────────────────
+        function buildModules() {
+            const mods = ['Senin İçin Seçtiklerimiz'];
+            if (selections.genres.length) mods.push('Sevdiğin Türlere Göre');
+            if (selections.sport === 'evet') mods.push('Spor İlgin İçin');
+            if (selections.moods.includes('ailece')) mods.push('Aileye Özel');
+            if (selections.types.includes('cocuk')) mods.push('Çocuklara Özel');
+            mods.push('Yeni Başlayanlara Özel');
+            if (selections.types.includes('belgesel')) mods.push('Belgesel Dünyası');
+            if (selections.origin === 'yerli') mods.push('Yerli Yapımlar');
+            return mods.slice(0, 6);
+        }
+
+        function buildProfileTags() {
+            const tags = [];
+            if (selections.origin === 'yerli') tags.push('Yerli');
+            if (selections.origin === 'yabanci') tags.push('Yabancı');
+            if (selections.origin === 'karisik') tags.push('Yerli & Yabancı');
+            const genreMap = {
+                aksiyon: 'Aksiyon', dram: 'Dram', komedi: 'Komedi', gerilim: 'Gerilim',
+                polisiye: 'Polisiye', tarih: 'Tarih', romantik: 'Romantik', animasyon: 'Animasyon', macera: 'Macera'
+            };
+            selections.genres.forEach(g => { if (genreMap[g]) tags.push(genreMap[g]); });
+            if (selections.sport === 'evet') tags.push('Spor sever');
+            return tags.slice(0, 8);
+        }
+
+        function showSuccess() {
+            const modules = buildModules();
+            const tags = buildProfileTags();
+
+            const preview = document.getElementById('modules-preview');
+            preview.innerHTML = '';
+            modules.forEach(m => {
+                preview.innerHTML += `<div class="module-chip"><div class="module-dot"></div><div class="module-name">${m}</div></div>`;
+            });
+
+            const tagEl = document.getElementById('profile-tags-display');
+            tagEl.innerHTML = tags.map(t => `<span class="profile-tag">${t}</span>`).join('');
+
+            showScreen('step-success');
+            window.scrollTo(0, 0);
+        }
+
+        function goHome() {
+            document.getElementById('screen-welcome').style.display = 'none';
+            document.getElementById('wizard-steps').style.display = 'none';
+            document.getElementById('step-success').style.display = 'none';
+
+            const dp = document.getElementById('top-bar');
+            if (dp) dp.style.display = 'none'; // hide the top bar used in wizard
+
+            const homeScreen = document.getElementById('screen-homepage');
+            homeScreen.style.display = 'flex';
+
+            renderHomepageRows();
+            window.scrollTo(0, 0);
+        }
+
+        function createRowHTML(title, items) {
+            if (!items.length) return '';
+
+            let html = `<div class="content-row">
+                <h3 class="row-title">${title}</h3>
+                <div class="row-scroller">`;
+
+            items.forEach(c => {
+                html += `
+                <a href="${c.tabii_url}" target="_blank" style="text-decoration:none;">
+                    <div class="poster-card">
+                        <img src="${c.poster}" alt="${c.title}" loading="lazy">
+                        <div class="poster-overlay"></div>
+                        <div class="poster-info">
+                            <div class="poster-title">${c.title}</div>
+                            <div class="poster-genre">${c.genres.slice(0, 2).join(' · ') || ''}</div>
+                        </div>
+                    </div>
+                </a>`;
+            });
+
+            html += `</div></div>`;
+            return html;
+        }
+
+        function renderHomepageRows() {
+            const container = document.getElementById('home-rows');
+            container.innerHTML = '';
+
+            const modules = buildModules(); // getting the exact modules promised in success screen
+            let html = '';
+
+            // Helper to get random items without duplicates
+            function getRandomItems(pool, count) {
+                const shuffled = [...pool].sort(() => 0.5 - Math.random());
+                return shuffled.slice(0, count);
+            }
+
+            modules.forEach(mod => {
+                let rowItems = [];
+                switch (mod) {
+                    case 'Senin İçin Seçtiklerimiz':
+                        // Mix of selected genres + universally good content
+                        rowItems = getRandomItems(CONTENT, 15);
+                        break;
+                    case 'Sevdiğin Türlere Göre':
+                        const preferredGenreCats = GENRES.filter(g => selections.genres.includes(g.id)).map(g => g.cat);
+                        rowItems = CONTENT.filter(c => c.genres.some(g => preferredGenreCats.includes(g)));
+                        rowItems = getRandomItems(rowItems, 15);
+                        if (rowItems.length < 5) rowItems = getRandomItems(CONTENT, 10);
+                        break;
+                    case 'Spor İlgin İçin':
+                        rowItems = CONTENT.filter(c => c.genres.includes('Sports') || c.category === 'Sports');
+                        rowItems = getRandomItems(rowItems, 10);
+                        // Fallback if not enough sports content
+                        if (rowItems.length === 0) rowItems = getRandomItems(CONTENT, 8);
+                        break;
+                    case 'Aileye Özel':
+                        rowItems = CONTENT.filter(c => c.genres.includes('Family') || c.category === 'Kids' || c.kids === true);
+                        rowItems = getRandomItems(rowItems, 15);
+                        break;
+                    case 'Çocuklara Özel':
+                        rowItems = CONTENT.filter(c => c.category === 'Kids' || c.genres.includes('Kids') || c.genres.includes('Animation'));
+                        rowItems = getRandomItems(rowItems, 15);
+                        break;
+                    case 'Yeni Başlayanlara Özel':
+                        rowItems = getRandomItems(CONTENT, 12); // Just popular/random stuff 
+                        break;
+                    case 'Belgesel Dünyası':
+                        rowItems = CONTENT.filter(c => c.category === 'Documentary');
+                        rowItems = getRandomItems(rowItems, 15);
+                        break;
+                    case 'Yerli Yapımlar':
+                        rowItems = CONTENT.filter(c => c.origin === 'TR');
+                        rowItems = getRandomItems(rowItems, 15);
+                        break;
+                }
+
+                if (rowItems.length > 0) {
+                    html += createRowHTML(mod, rowItems);
+                }
+            });
+
+            // If for some reason we have no modules/rows, show a fallback
+            if (!html) {
+                html = createRowHTML('Sana Özel İçerikler', getRandomItems(CONTENT, 20));
+            }
+
+            container.innerHTML = html;
+        }
+
+    </script>
+
+</body>
+
+</html>
